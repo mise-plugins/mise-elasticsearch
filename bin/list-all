@@ -25,7 +25,7 @@ sort_versions() {
 
 versions=$(
   git ls-remote --tags https://github.com/elastic/elasticsearch.git |
-    awk '!/({})/ {print $2}' |
+    awk '!/\{\}/ {print $2}' |
     awk 'gsub("(refs/tags/)|(v)", "")' |
     sort_versions |
     xargs
